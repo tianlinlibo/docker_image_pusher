@@ -18,6 +18,18 @@ jobs:
     name: Pull
     runs-on: ubuntu-latest
     steps:
+    - name: Check disk
+      run: df -h
+    - name: Clean workspace / temp / docker
+      run: |
+        # 工作目录、临时目录
+        rm -rf $GITHUB_WORKSPACE/*
+        rm -rf $RUNNER_TEMP/*
+        # docker 构建缓存、镜像
+        docker builder prune -af || true
+        docker image prune -af || true
+        # 包缓存（ubuntu）
+        sudo apt clean && sudo apt autoremove -y
     - name: Before freeing up disk space
       run: |
         echo "Before freeing up disk space"
